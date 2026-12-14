@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista de compras</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="cssLista.css">
+</head>
+
+<body>
+  <header id="abaCima">
+    <p>Boas Vindas</p>
+  </header>
+<main>
+  <h1>Lista de compras</h1>
+  <section class="topo">
+    <!-- Formulário de adição -->
+    <form id="form-item">
+      <label>Item
+        <input id="nome" type="text" placeholder="Ex.: tomate" required autocomplete="off">
+      </label>
+      <div class="linha-dupla">
+        <label>Qtd.
+          <input id="qtd" type="number" min="1" value="1">
+        </label>
+        <label>Tipo de produto
+          <select id="tipo">
+            <option>Hortifruti</option>
+            <option>Padaria</option>
+            <option>Laticínios</option>
+            <option>Carnes</option>
+            <option>Bebidas</option>
+            <option>Limpeza</option>
+            <option>Outros</option>
+          </select>
+        </label>
+      </div>
+      <button type="submit">Adicionar à lista</button>
+    </form>
+
+    <!-- Local onde o painel será criado -->
+    <div class="painel-area" id="painel-area" aria-live="polite">
+      <div class="vazio" id="vazio">Adicione um item e o resumo dele aparece aqui.</div>
+    </div>
+  </section>
+
+  <section class="lista" id="lista" aria-label="Itens da lista" hidden>
+    <header class="lista-topo">
+      <div class="lista-titulo">
+        <h2>Sua lista</h2>
+        <span id="resumo-texto"></span>
+      </div>
+      <div class="barra" role="progressbar" aria-label="Itens comprados" aria-valuemin="0" aria-valuemax="100">
+        <div class="barra-preenchida" id="barra"></div>
+      </div>
+    </header>
+    <div class="grupos" id="grupos"></div>
+  </section>
+</main>
+
+<script src="scriptLista.js"></script>
+
+</body>
+</html>
